@@ -21,7 +21,7 @@ function MobileHeader({ classname }: { classname?: string }) {
 		<>
 			<Sheet>
 				<SheetTrigger asChild>
-					<button type="button" className={cn("cursor-pointer p-0", classname)}>
+					<button type="button" aria-label="Open tools menu" className={cn("cursor-pointer p-0", classname)}>
 						<svg
 							width="642"
 							height="421"
@@ -53,6 +53,17 @@ function MobileHeader({ classname }: { classname?: string }) {
 				<SheetContent side={"left"}>
 					<div className="grid gap-4 py-4">
 						<nav className="inset-shadow-[0_2px_rgb(0_0_0/0.10)] flex flex-col space-y-2 rounded-xl bg-card-bg p-4 font-semibold text-sm dark:inset-shadow-[0_1px_rgb(255_255_255/0.15)]">
+							<Link
+								href="/perspective-editor"
+								aria-current={pathname === "/perspective-editor" ? "page" : undefined}
+								className={cn(
+									"inline-block rounded-lg p-2 px-3",
+									pathname === "/perspective-editor" &&
+										"bg-primary text-primary-foreground",
+								)}
+							>
+								Perspective Editor
+							</Link>
 							<Link
 								href="/svg-line-draw"
 								className={cn(

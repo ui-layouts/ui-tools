@@ -240,6 +240,7 @@ export const TOOL_SLUGS = [
 	"clip-paths",
 	"color-lab",
 	"mesh-gradients",
+	"perspective-editor",
 	"shadows",
 	"svg-line-draw",
 ] as const;
@@ -267,6 +268,10 @@ export const TOOL_SCHEMA_DETAILS: Record<
 		name: "Mesh Gradient Generator",
 		description:
 			"Create beautiful mesh gradients and fluid color transitions for web designs",
+	},
+	"perspective-editor": {
+		name: "Perspective Editor",
+		description: "Rotate, move, and scale a UI illustration in 3D with a live preview",
 	},
 	shadows: {
 		name: "CSS Shadow Generator",
