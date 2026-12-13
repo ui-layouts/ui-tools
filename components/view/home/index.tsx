@@ -17,7 +17,6 @@ import { useRouter } from "next/navigation";
 import SendIdea from "./send-idea";
 import CarbonAd from "@/components/common/carbon-ads";
 type UiTool = {
-  id: number;
   title: string;
   description: string;
   img: StaticImageData;
@@ -33,7 +32,13 @@ function HomeIndex() {
   useEffect(() => {
     setUiTools([
       {
-        id: 1,
+        title: "Perspective Editor",
+        description: "Rotate, move, and scale a UI illustration in 3D.",
+        img: images.perspectiveEditor,
+        path: "/perspective-editor",
+        new: true,
+      },
+      {
         title: "SVG Line Draw",
         description:
           "SVG Line Draw is your creative playground for sketching hand-drawn lines, arrows, highlights, and animations. Perfect for annotations, web design, and interactive storytelling.",
@@ -42,7 +47,6 @@ function HomeIndex() {
         new: true,
       },
       {
-        id: 1,
         title: "Shadow Generator",
         description:
           "Create smooth, customizable CSS shadows for your UI components with a live preview and easy export.",
@@ -50,7 +54,6 @@ function HomeIndex() {
         path: "/shadows",
       },
       {
-        id: 2,
         title: "SVG Clip-Path Generator",
         description:
           "Edit and generate complex SVG clip-paths visually. Copy SVG code or React components instantly.",
@@ -58,7 +61,6 @@ function HomeIndex() {
         path: "/clip-paths",
       },
       {
-        id: 3,
         title: "Mesh Gradient Creator",
         description:
           "Design stunning mesh gradients effortlessly. Perfect for modern backgrounds and hero sections.",
@@ -66,7 +68,6 @@ function HomeIndex() {
         path: "/mesh-gradients",
       },
       {
-        id: 4,
         title: "Background Snippets",
         description:
           "Create unique background snippets with customizable colors and patterns. Perfect for modern UI design.",
@@ -74,7 +75,6 @@ function HomeIndex() {
         path: "/background-snippets",
       },
       {
-        id: 1,
         title: "Color Lab",
         description:
           "Color Lab is your ultimate color toolkit. Generate stunning palettes, convert between HEX, RGB, HSL, and explore StatsCN Theme Generator – perfect for designers and developers.",
@@ -278,7 +278,7 @@ function HomeIndex() {
         <div className="relative z-20 mx-auto flex max-w-screen-xl flex-wrap justify-center gap-2 p-4 pt-10 sm:gap-6 sm:p-6 sm:pt-16 md:pt-40">
           {uiTools.map((tool) => (
             <a
-              key={tool.id}
+              key={tool.path}
               href={tool.path}
               target="_blank"
               className="group relative w-[calc(50%-1rem)] cursor-pointer overflow-hidden rounded-2xl bg-neutral-100/10 p-2 text-primary shadow-[0px_1px_0px_0px_rgba(17,17,26,0.1)] backdrop-blur-lg transition sm:w-[calc(30%-1rem)] sm:p-3 dark:inset-shadow-[0_1px_rgb(255_255_255/0.15)] dark:bg-neutral-950/50 dark:shadow-none"

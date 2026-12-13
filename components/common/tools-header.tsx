@@ -64,6 +64,17 @@ function ToolsHeader({ className }: { className?: string }) {
             {!isMobile && (
               <nav className="">
                 <Link
+                  href="/perspective-editor"
+                  aria-current={pathname === "/perspective-editor" ? "page" : undefined}
+                  className={cn(
+                    "inline-block rounded-lg p-2 px-3",
+                    pathname === "/perspective-editor" &&
+                      "bg-primary text-primary-foreground",
+                  )}
+                >
+                  Perspective Editor
+                </Link>
+                <Link
                   href="/svg-line-draw"
                   className={cn(
                     "inline-block rounded-lg p-2 px-3",
