@@ -13,9 +13,15 @@ const annotationPhases = [
 	{ name: "alignment", duration: 1400 },
 ] as const;
 
-const flatView = { x: 0, y: 0, z: 0, scale: 100 };
-const perspectivePreset = { x: 27, y: 18, z: -8, scale: 119 };
-const initialValues = { ...flatView, horizontal: 0, vertical: 0 };
+const flatView = { x: 0, y: 0, z: 0, scale: 100, horizontal: 0, vertical: 0 };
+const perspectivePreset = {
+	x: 27,
+	y: 18,
+	z: -8,
+	scale: 119,
+	horizontal: -18,
+	vertical: 0,
+};
 
 const controlGroups = [
 	{
@@ -33,14 +39,14 @@ const controlGroups = [
 		controls: [
 			{
 				key: "horizontal",
-				label: "Horizontal position",
+				label: "X position",
 				min: -100,
 				max: 100,
 				unit: " px",
 			},
 			{
 				key: "vertical",
-				label: "Vertical position",
+				label: "Y position",
 				min: -100,
 				max: 100,
 				unit: " px",
@@ -57,7 +63,7 @@ const controlGroups = [
 export default function PerspectiveEditor({
 	className,
 }: { className: string }) {
-	const [values, setValues] = useState(initialValues);
+	const [values, setValues] = useState(flatView);
 	const [transitioning, setTransitioning] = useState(false);
 	const [annotation, setAnnotation] =
 		useState<(typeof annotationPhases)[number]["name"]>();
@@ -112,7 +118,7 @@ export default function PerspectiveEditor({
 
 	function applyView(view: typeof flatView) {
 		setTransitioning(true);
-		setValues((current) => ({ ...current, ...view }));
+		setValues(view);
 	}
 
 	const { x, y, z, scale, horizontal, vertical } = values;
