@@ -1,0 +1,749 @@
+.taskOverview {
+  --annotation-fade: 300ms;
+  --canvas-scale: min(calc((100cqw - 28px) / 630px), calc((var(--art-height) - 20px) / 440px));
+  --card-padding-inline: 10px;
+  --support-card-padding: 8px;
+  --padding-ink: #336dd4;
+  --task-left: 219px;
+  --task-width: 150px;
+  --notes-gap: 32px;
+  --notes-left: calc(var(--task-left) + var(--task-width) + var(--notes-gap));
+  --brief-left: calc(var(--task-left) - var(--notes-gap) - var(--task-width));
+  --alignment-offset: 26px;
+  --subtask-width: 156px;
+  --subtask-left: calc(var(--task-left) + var(--alignment-offset) - var(--subtask-width));
+  --role-left: calc(var(--task-left) + var(--task-width) - var(--alignment-offset));
+  --editor-blue: #2866df;
+  --art-height: clamp(22rem, 53vw, 34rem);
+  container-type: inline-size;
+  position: relative;
+  height: var(--art-height);
+  overflow: clip;
+  isolation: isolate;
+  color-scheme: light;
+  background: white;
+}
+
+.perspectiveScene {
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .perspectiveScene[data-transitioning] {
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.taskCanvas :global(.illustration-pin-task-map) {
+  position: absolute;
+  inset: 0;
+  line-height: 1.2;
+}
+
+.taskCanvas :global(.illustration-pin-task-map) > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.taskCanvas :global(.illustration-pin-task-map-dots) {
+  position: absolute;
+  inset: 64px 48px 0;
+  background-image: radial-gradient(#dfe4e7 1px, transparent 1.5px);
+  background-size: 14px 14px;
+  mask-image: radial-gradient(ellipse, #0007, transparent 68%);
+}
+
+.taskCanvas :global(.illustration-pin-client-chip),
+.taskCanvas :global(.illustration-pin-task-main),
+.taskCanvas :global(.illustration-pin-task-notes),
+.taskCanvas :global(.illustration-pin-subtask),
+.taskCanvas :global(.illustration-pin-role) {
+  position: absolute;
+  background: linear-gradient(120deg, #fff, #fefefe);
+  border: 1px solid #f0f0ee;
+  box-shadow:
+    0 2px 2px #161b1d06,
+    0 8px 12px #161b1d08;
+  border-radius: 11px;
+  text-align: left;
+}
+
+.taskCanvas :global(.illustration-pin-client-chip) {
+  left: 201px;
+  top: 40px;
+  width: 186px;
+  height: 34px;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  color: #7c7e80;
+}
+
+.taskCanvas :global(.illustration-pin-client-chip) b {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 400;
+  color: #6e7174;
+  white-space: nowrap;
+}
+
+.taskCanvas :global(.illustration-pin-client-chip) b > span {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #8b9ade, #46549e);
+  box-shadow: 0 2px 4px #5062ab55;
+  color: #fff;
+}
+
+.taskCanvas :global(.illustration-pin-client-chip) small {
+  font-size: 6px;
+  color: #c4c5c7;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.taskCanvas :global(.illustration-pin-task-main) {
+  left: 219px;
+  top: 94px;
+  width: 150px;
+  height: 71px;
+  padding: 11px 10px;
+  color: #26282b;
+  cursor: pointer;
+}
+
+.taskCanvas :global(.illustration-pin-task-main) > strong {
+  font-size: 10px;
+  font-weight: 400;
+  display: block;
+  line-height: 1.2;
+}
+
+.taskCanvas :global(.illustration-pin-task-main) > small,
+.taskCanvas :global(.illustration-pin-subtask) > small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 6px;
+  color: #a5a7aa;
+  margin-top: 4px;
+}
+
+.taskCanvas :global(.illustration-pin-task-avatars) {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.taskCanvas :global(.illustration-pin-task-avatars) > span {
+  display: grid;
+  place-items: center;
+  width: 10px;
+  height: 10px;
+  font-size: 7px;
+  background: #f8efe3;
+  border-radius: 50%;
+}
+
+.taskCanvas :global(.illustration-pin-task-avatars) > span:nth-child(2) {
+  background: #f2e9fa;
+}
+
+.taskCanvas :global(.illustration-pin-app-dots) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.taskCanvas :global(.illustration-pin-app-dots) > small {
+  font-size: 5px;
+  color: #ddc577;
+  background: #fffbe8;
+  padding: 3px 4px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.taskCanvas :global(.illustration-pin-task-notes) {
+  left: 388px;
+  top: 111px;
+  width: 150px;
+  height: 36px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  color: #686b6e;
+}
+
+.taskCanvas :global(.illustration-pin-task-notes) > span {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: #e3e4e2;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 2px 3px #0001;
+}
+
+.taskCanvas :global(.illustration-pin-task-notes) small {
+  font-size: 5.5px;
+  color: #d0d2d3;
+  margin-left: auto;
+}
+
+.taskCanvas :global(.illustration-pin-subtask) {
+  padding: 12px;
+}
+
+.taskCanvas :global(.illustration-pin-subtask) strong {
+  font-size: 9px;
+  font-weight: 400;
+  display: block;
+  white-space: nowrap;
+}
+
+.taskCanvas :global(.illustration-pin-subtask-back) {
+  left: 67px;
+  top: 211px;
+  width: 182px;
+  height: 87px;
+  color: #757777;
+  box-shadow: 0 12px 14px #1b202012;
+}
+
+.taskCanvas :global(.illustration-pin-subtask-front) {
+  left: 76px;
+  top: 253px;
+  width: 158px;
+  height: 73px;
+  box-shadow:
+    0 3px 5px #0001,
+    8px 13px 14px #1b202022;
+}
+
+.taskCanvas :global(.illustration-pin-role) {
+  left: 347px;
+  width: 150px;
+  height: 72px;
+  padding: 15px 10px 10px;
+}
+
+.taskCanvas :global(.illustration-pin-role-one) {
+  top: 237px;
+}
+
+.taskCanvas :global(.illustration-pin-role-two) {
+  top: 323px;
+}
+
+.taskCanvas :global(.illustration-pin-role-avatar) {
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  background: #fcf5df;
+}
+
+.taskCanvas :global(.illustration-pin-role-two) :global(.illustration-pin-role-avatar) {
+  background: #eee2f9;
+}
+
+.taskCanvas :global(.illustration-pin-role) > strong {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  margin-left: 32px;
+  white-space: nowrap;
+}
+
+.taskCanvas :global(.illustration-pin-role) > small {
+  display: block;
+  font-size: 6px;
+  color: #acadae;
+  margin: 3px 0 0 32px;
+}
+
+.taskCanvas :global(.illustration-pin-role) :global(.illustration-pin-app-dots) {
+  margin-top: 10px;
+}
+
+.taskArtwork {
+  position: absolute;
+  inset: 0;
+}
+
+.taskArtwork::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #fff, transparent 24% 87%, #fff);
+  pointer-events: none;
+}
+
+.canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 600px;
+  height: 420px;
+  transform-origin: 49% 50%;
+  transform: translate(-49%, -50%) scale(var(--canvas-scale));
+}
+
+.taskCanvas {
+  --ruler-ink: color-mix(in srgb, var(--editor-blue) 48%, transparent);
+  --ruler-tick: color-mix(in srgb, var(--editor-blue) 36%, transparent);
+  background: white;
+}
+
+/* The rulers use the same 600 × 420 coordinates as the task map. */
+.cardRulers {
+  position: absolute;
+}
+
+.taskRulers {
+  top: 87px;
+  left: var(--task-left);
+  width: var(--task-width);
+  height: 85px;
+}
+
+.notesRulers,
+.briefRulers {
+  top: 102px;
+  width: var(--task-width);
+  height: 54px;
+}
+
+.notesRulers { left: var(--notes-left); }
+.briefRulers { left: var(--brief-left); }
+
+.subtaskRulers {
+  top: 175px;
+  left: var(--subtask-left);
+  width: var(--subtask-width);
+  height: 156px;
+}
+
+.roleRulers {
+  top: 175px;
+  left: var(--role-left);
+  width: var(--task-width);
+  height: 144px;
+}
+
+.cardRulers::before,
+.cardRulers::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  background:
+    linear-gradient(var(--ruler-ink), var(--ruler-ink)) right / 1px 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--ruler-ink) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(to bottom, var(--ruler-tick) 0 1px, transparent 1px 8px)
+      right / 4px 100% no-repeat;
+  mask-image: linear-gradient(to bottom, transparent, black 12% 85%, transparent);
+}
+
+.cardRulers::before { right: 100%; }
+.cardRulers::after { left: 100%; scale: -1 1; }
+
+.cardGap {
+  position: absolute;
+  height: 7px;
+  color: light-dark(#ad2644, #ff9cac);
+  border-inline: 1px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  opacity: 0;
+}
+
+.notesGap,
+.briefGap {
+  top: 135px;
+  width: var(--notes-gap);
+}
+
+.notesGap { left: calc(var(--task-left) + var(--task-width)); }
+.briefGap { left: calc(var(--brief-left) + var(--task-width)); }
+
+.cardWidth {
+  width: var(--task-width);
+  color: light-dark(#285fc2, #9bc0ff);
+}
+
+.taskWidth {
+  top: 82px;
+  left: var(--task-left);
+}
+
+.roleWidth {
+  top: 225px;
+  left: var(--role-left);
+}
+
+.subtaskAlignment,
+.roleAlignment {
+  top: 176px;
+  width: var(--alignment-offset);
+}
+
+.subtaskAlignment { left: var(--task-left); }
+.roleAlignment { left: var(--role-left); }
+
+.cardGap > span {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 1px 3px;
+  border-radius: 2px;
+  background: #fff1f4;
+  color: #9f2b4d;
+  font: 500 8px/1.2 var(--illustration-inter), sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cardWidth > span {
+  top: 50%;
+  translate: -50% -50%;
+  background: #edf4ff;
+  color: #244f9e;
+}
+
+:is(.subtaskAlignment, .roleAlignment) > span {
+  top: auto;
+  bottom: calc(100% + 2px);
+}
+
+@container (max-width: 425px) {
+  .cardGap > span { font-size: 10px; }
+}
+
+.taskCanvas :global([data-card-inset])::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgb(51 109 212 / 38%) 0 1px,
+    rgb(51 109 212 / 8%) 1px 4px
+  );
+  mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.taskCanvas :global([data-card-inset])::after {
+  content: attr(data-card-inset) / '';
+  position: absolute;
+  top: 50%;
+  inset-inline-start: calc(100% + 2px);
+  translate: 0 -50%;
+  z-index: 2;
+  padding: 1px 3px;
+  border-radius: 2px;
+  background: var(--padding-ink);
+  color: white;
+  font: 500 9px/1.2 var(--illustration-inter), sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cardGap,
+  .taskCanvas :global([data-card-inset])::before,
+  .taskCanvas :global([data-card-inset])::after {
+    transition: opacity var(--annotation-fade) ease-in-out;
+  }
+
+  .taskOverview[data-annotation='margin']:not(:has([data-subtask-lifted])) :is(.notesGap, .briefGap),
+  .taskOverview[data-annotation='widths']:not(:has([data-subtask-lifted])) .cardWidth,
+  .taskOverview[data-annotation='alignment']:not(:has([data-subtask-lifted])) :is(.subtaskAlignment, .roleAlignment),
+  .taskOverview[data-annotation='padding']:not(:has([data-subtask-lifted])) .taskCanvas :global([data-card-inset])::before,
+  .taskOverview[data-annotation='padding']:not(:has([data-subtask-lifted])) .taskCanvas :global([data-card-inset])::after {
+    opacity: 1;
+  }
+}
+
+.taskCanvas :global(.illustration-pin-task-map) {
+  background: transparent;
+  font-family: var(--illustration-inter), sans-serif;
+}
+
+.taskCanvas :global(.illustration-pin-task-map) > svg {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.taskCanvas :global(.illustration-pin-subtask-connector) {
+  stroke-dasharray: var(--subtask-dashes, none);
+}
+
+.taskCanvas :global(.illustration-pin-task-main) {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  width: var(--task-width);
+  padding: 9px var(--card-padding-inline);
+}
+
+.taskCanvas :global(.illustration-pin-task-main) > strong {
+  color: #222a36;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.taskCanvas :is(:global(.illustration-pin-task-main), :global(.illustration-pin-subtask)) > small {
+  margin-top: 0;
+  color: #606975;
+  font-size: 7px;
+}
+
+.taskCanvas :global(.illustration-pin-task-notes) {
+  left: var(--notes-left);
+  gap: 5px;
+  padding: 8px var(--card-padding-inline);
+  color: #253142;
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.taskCanvas :global(.illustration-pin-task-brief) {
+  left: var(--brief-left);
+}
+
+.taskCanvas :global(.illustration-pin-task-notes) > span {
+  flex: 0 0 16px;
+  height: 16px;
+  background: #eaf1fc;
+  color: #2f5c9c;
+  box-shadow: none;
+}
+
+.taskCanvas :global(.illustration-pin-task-notes) > small {
+  color: #566171;
+  font-size: 6.5px;
+  font-weight: 500;
+}
+
+.taskCanvas :global(.illustration-pin-app-dots) {
+  display: grid;
+  grid-template-columns: max-content;
+  grid-auto-columns: 16px;
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+  gap: 3px;
+}
+
+.taskCanvas :global(.illustration-pin-task-main) :global(.illustration-pin-app-dots) {
+  grid-template-columns: max-content repeat(5, 16px);
+  justify-content: space-between;
+  gap: 1px;
+  margin-top: 0;
+}
+
+.taskCanvas :global(.illustration-pin-app-dots) > small {
+  padding: 2px 3px;
+  color: #6b531b;
+  font-size: 6px;
+}
+
+.taskCanvas :global(.illustration-pin-app-dots) > span[data-app] {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  padding: 1px;
+  border: 1px solid #e3e7ec;
+  border-radius: 4px;
+  background: white;
+  box-shadow: 0 1px 2px rgb(25 38 56 / 12%);
+}
+
+.taskCanvas :global(.illustration-pin-app-dots) img {
+  display: block;
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+}
+
+.taskCanvas :is(
+  :global(.illustration-pin-task-main),
+  :global(.illustration-pin-task-notes),
+  :global(.illustration-pin-subtask),
+  :global(.illustration-pin-role)
+) {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 82%),
+    0 1px 2px rgb(26 33 49 / 5%),
+    0 4px 9px -3px rgb(26 33 49 / 10%),
+    0 12px 25px -9px rgb(26 33 49 / 20%);
+}
+
+.taskCanvas :global(.illustration-pin-subtask-front) {
+  position: relative;
+  inset: auto;
+  display: grid;
+  align-content: center;
+  width: 100%;
+  height: 49px;
+  margin-top: 1px;
+  padding: 4px 6px;
+  border-radius: 7px;
+  background: var(--wireframe-background, #f8fafc);
+  box-shadow: var(--wireframe-shadow, none);
+  color: #2a3645;
+  transform: translateY(var(--wireframe-lift, 0px)) rotate(calc(-1 * var(--subtask-tilt, 0deg)));
+}
+
+.taskCanvas :global(.illustration-pin-subtask-front) > strong {
+  line-height: 1.2;
+}
+
+.taskCanvas :global(.illustration-pin-subtask-front) > small {
+  margin-top: 1px;
+}
+
+.taskCanvas :global(.illustration-pin-subtask-front) :global(.illustration-pin-app-dots) {
+  margin-top: 1px;
+}
+
+.taskCanvas :global(.illustration-pin-subtask-back) {
+  --selection: #4775d7;
+  z-index: 2;
+  left: var(--subtask-left);
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  row-gap: 3px;
+  width: var(--subtask-width);
+  height: 96px;
+  padding: var(--support-card-padding);
+  overflow: visible;
+  color: #263243;
+  outline: 1px solid var(--subtask-outline, transparent);
+  outline-offset: 1px;
+  transform: rotate(var(--subtask-tilt, 0deg));
+  transform-origin: center top;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.taskCanvas :global(.illustration-pin-subtask-back) > strong {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.taskCanvas :global(.illustration-pin-subtask-next) {
+  top: 323px;
+  left: calc(var(--subtask-left) - 18px);
+  width: var(--subtask-width);
+  height: 72px;
+  padding: 10px 8px;
+  color: #263243;
+}
+
+.taskCanvas :global(.illustration-pin-subtask-back):focus-visible {
+  outline-color: var(--selection);
+}
+
+.taskCanvas :global(.illustration-pin-subtask-back)[data-subtask-dragging] {
+  cursor: grabbing;
+}
+
+.taskCanvas [data-subtask-lifted],
+.taskOverview[data-annotation='subtasks'] .taskCanvas :global(.illustration-pin-task-map):not(:has(:global(.illustration-pin-subtask-back):focus-visible)) {
+  --subtask-tilt: 6deg;
+  --subtask-outline: #4775d7;
+  --subtask-dashes: 1 3;
+  --wireframe-lift: 9px;
+  --wireframe-background: white;
+  --wireframe-shadow: 0 5px 13px -5px rgb(26 33 49 / 20%);
+}
+
+.taskCanvas :global(.illustration-pin-role) {
+  left: var(--role-left);
+  width: var(--task-width);
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  align-content: center;
+  column-gap: 6px;
+  row-gap: 2px;
+  padding: var(--support-card-padding);
+}
+
+.taskCanvas :global(.illustration-pin-role-two) {
+  left: calc(var(--role-left) + 18px);
+  opacity: 1;
+}
+
+.taskCanvas :global(.illustration-pin-role-avatar) {
+  position: static;
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.taskCanvas :global(.illustration-pin-role) > strong {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.taskCanvas :global(.illustration-pin-role) > small {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.taskCanvas :global(.illustration-pin-role) > :global(.illustration-pin-app-dots) {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .taskCanvas :global(.illustration-pin-subtask-back) {
+    transition: transform 250ms ease-out, outline-color 180ms ease-out;
+  }
+
+  .taskCanvas :global(.illustration-pin-subtask-front) {
+    transition: transform 250ms ease-out, box-shadow 250ms ease-out;
+  }
+}
+
+
+.sceneAnnotations {
+  pointer-events: none;
+}
